@@ -1,3 +1,4 @@
+import { SubmitButton } from "@/components/SubmitButton";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { getCart } from "@/lib/cart";
@@ -42,24 +43,25 @@ export default async function CartPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <form action={updateCartItem} className="flex items-center gap-1">
                     <input type="hidden" name="itemId" value={l.itemId} />
-                    <button name="action" value="dec" className="btn-ghost h-9 w-9 !p-0" aria-label="Decrease quantity">
+                    <SubmitButton name="action" value="dec" className="btn-ghost h-9 w-9 !p-0" aria-label="Decrease quantity" pendingText="…">
                       −
-                    </button>
+                    </SubmitButton>
                     <span className="w-8 text-center font-mono font-semibold">{l.quantity}</span>
-                    <button name="action" value="inc" className="btn-ghost h-9 w-9 !p-0" aria-label="Increase quantity" disabled={l.quantity >= l.stock}>
+                    <SubmitButton name="action" value="inc" className="btn-ghost h-9 w-9 !p-0" aria-label="Increase quantity" disabled={l.quantity >= l.stock} pendingText="…">
                       +
-                    </button>
+                    </SubmitButton>
                   </form>
                   <form action={updateCartItem}>
                     <input type="hidden" name="itemId" value={l.itemId} />
-                    <button name="action" value="remove" className="px-3 text-sm font-semibold text-error hover:underline">
+                    <SubmitButton name="action" value="remove" className="px-3 text-sm font-semibold text-error hover:underline" pendingText="Removing…">
                       Remove
-                    </button>
+                    </SubmitButton>
                   </form>
                 </div>
                 <form action={updateCartItem}>
                   <input type="hidden" name="itemId" value={l.itemId} />
-                  <button
+                  <SubmitButton
+                    pendingText="Updating…"
                     name="action"
                     value="warranty"
                     className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold ${
@@ -67,7 +69,7 @@ export default async function CartPage() {
                     }`}
                   >
                     {l.extendedWarranty ? "✓ " : "+ "}Extended warranty (+1 yr) · {inr(EXTENDED_WARRANTY_PRICE)} each
-                  </button>
+                  </SubmitButton>
                 </form>
               </div>
               <p className="font-display text-xl font-extrabold sm:text-right">{inr(l.lineTotal)}</p>

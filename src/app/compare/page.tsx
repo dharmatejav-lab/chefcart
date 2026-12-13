@@ -1,3 +1,4 @@
+import { SubmitButton } from "@/components/SubmitButton";
 import Link from "next/link";
 import { getProducts } from "@/lib/products";
 import { inr, warrantyLabel } from "@/lib/format";
@@ -81,9 +82,9 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
                   <form action={addToCart}>
                     <input type="hidden" name="productId" value={p.id} />
                     <input type="hidden" name="back" value="/compare" />
-                    <button className="btn-primary w-full" disabled={p.stock < 1}>
+                    <SubmitButton className="btn-primary w-full" disabled={p.stock < 1} pendingText="Adding…">
                       Add to cart
-                    </button>
+                    </SubmitButton>
                   </form>
                 </td>
               ))}

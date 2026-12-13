@@ -1,3 +1,4 @@
+import { SubmitButton } from "@/components/SubmitButton";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ObjectId } from "mongodb";
@@ -83,12 +84,12 @@ export default async function ProductPage({
               </label>
               <input id="quantity" name="quantity" type="number" min={1} max={Math.max(1, Math.min(10, p.stock))} defaultValue={1} className="input w-24" disabled={out} />
             </div>
-            <button className="btn-primary" disabled={out}>
+            <SubmitButton className="btn-primary" disabled={out} pendingText="Adding…">
               {out ? "Out of stock" : "Add to cart"}
-            </button>
-            <button className="btn-ghost" name="buyNow" value="1" disabled={out}>
+            </SubmitButton>
+            <SubmitButton className="btn-ghost" name="buyNow" value="1" disabled={out} pendingText="One moment…">
               Buy now
-            </button>
+            </SubmitButton>
             <CompareToggle id={p.id} />
           </form>
           <div className="card p-5">
@@ -143,7 +144,7 @@ export default async function ProductPage({
                   ))}
                 </select>
                 <textarea name="text" rows={3} className="input" placeholder="What did you think?" required />
-                <button className="btn-primary w-full">Submit review</button>
+                <SubmitButton className="btn-primary w-full" pendingText="Saving…">Submit review</SubmitButton>
               </form>
             )}
           </div>

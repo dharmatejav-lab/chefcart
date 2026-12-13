@@ -1,3 +1,4 @@
+import { SubmitButton } from "@/components/SubmitButton";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { getCart } from "@/lib/cart";
@@ -92,7 +93,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
             <span>Total</span>
             <span>{inr(cart.total)}</span>
           </div>
-          <button className="btn-primary w-full">Place order (demo payment)</button>
+          <SubmitButton className="btn-primary w-full" pendingText="Placing your order…">Place order (demo payment)</SubmitButton>
           <Link href="/cart" className="block text-center text-sm font-semibold text-accent-deep hover:underline">
             Back to cart
           </Link>

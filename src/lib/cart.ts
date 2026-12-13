@@ -76,3 +76,28 @@ export async function cartCount(userId: string): Promise<number> {
     .toArray();
   return rows[0]?.n ?? 0;
 }
+
+/** Adds a product to the user's cart. Returns an error message, or null on success. */
+export async function addItem(userId: string, productId: string, qty = 1): Promise<string | null> {
+  if (!ObjectId.isValid(productId)) return "That appliance could not be found.";
+  const db = await getDb();
+  const pid = new ObjectId(productId);
+  const uid = new ObjectId(userId);
+  const product = await db.collection<ProductDoc>("products").findOne({ _id: pid });
+  if (!product) return "That appliance could not be found.";
+  if (product.stock < 1) return "That appliance is out of stock.";
+  const cart = db.collection<CartItemDoc>("cart_items");
+  const existing = await cart.findOne({ user_id: uid, product_id: pid });
+  if (existing) {
+    await cart.updateOne({ _id: existing._id }, { $set: { quantity: Math.min(existing.quantity + qty, product.stock, 10) } });
+  } else {
+    await cart.insertOne({
+      _id: new ObjectId(),
+      user_id: uid,
+      product_id: pid,
+      quantity: Math.min(qty, product.stock),
+      extended_warranty: false,
+    });
+  }
+  return null;
+}

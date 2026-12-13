@@ -1,3 +1,4 @@
+import { SubmitButton } from "@/components/SubmitButton";
 import Link from "next/link";
 import { signup } from "@/app/actions";
 
@@ -32,7 +33,7 @@ export default async function SignupPage({ searchParams }: { searchParams: Promi
             </label>
             <input id="password" name="password" type="password" minLength={8} className="input" required autoComplete="new-password" />
           </div>
-          <button className="btn-primary w-full">Sign up</button>
+          <SubmitButton className="btn-primary w-full" pendingText="Creating account…">Sign up</SubmitButton>
           <p className="text-sm text-muted">
             Already registered?{" "}
             <Link href="/login" className="font-semibold text-action-deep hover:underline">

@@ -19,6 +19,7 @@ import {
   type UserDoc,
 } from "@/lib/db";
 import { addMonths } from "@/lib/format";
+import { addItem } from "@/lib/cart";
 
 const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
 const safeNext = (n: string) => (n.startsWith("/") && !n.startsWith("//") ? n : "/");
@@ -73,28 +74,15 @@ export async function addToCart(fd: FormData) {
   const productId = str(fd, "productId");
   const back = safeNext(str(fd, "back")) || "/";
   const buyNow = str(fd, "buyNow") === "1";
-  const user = await requireUser(back);
-  const qty = Math.max(1, Math.min(10, parseInt(str(fd, "quantity") || "1", 10) || 1));
-  const pid = toId(productId);
-  if (!pid) redirect(back);
-  const db = await getDb();
-  const product = await db.collection<ProductDoc>("products").findOne({ _id: pid });
-  if (!product || product.stock < 1) redirect(err(back, "That appliance is out of stock."));
-  const cart = db.collection<CartItemDoc>("cart_items");
-  const uid = new ObjectId(user.id);
-  const existing = await cart.findOne({ user_id: uid, product_id: pid });
-  const nextQty = Math.min((existing?.quantity ?? 0) + qty, product.stock, 10);
-  if (existing) {
-    await cart.updateOne({ _id: existing._id }, { $set: { quantity: nextQty } });
-  } else {
-    await cart.insertOne({
-      _id: new ObjectId(),
-      user_id: uid,
-      product_id: pid,
-      quantity: Math.min(qty, product.stock),
-      extended_warranty: false,
-    });
+  const user = await getUser();
+  if (!user) {
+    redirect(
+      `/login?next=${encodeURIComponent(`/add/${productId}`)}&msg=${encodeURIComponent("Log in to add this to your cart. We'll add it for you right after.")}`,
+    );
   }
+  const qty = Math.max(1, Math.min(10, parseInt(str(fd, "quantity") || "1", 10) || 1));
+  const problem = await addItem(user.id, productId, qty);
+  if (problem) redirect(err(back, problem));
   revalidatePath("/", "layout");
   redirect(buyNow ? "/checkout" : "/cart");
 }

@@ -1,3 +1,4 @@
+import { SubmitButton } from "@/components/SubmitButton";
 import Link from "next/link";
 import type { Product } from "@/lib/products";
 import { inr, warrantyLabel } from "@/lib/format";
@@ -53,9 +54,9 @@ export function ProductCard({ p }: { p: Product }) {
         <form action={addToCart}>
           <input type="hidden" name="productId" value={p.id} />
           <input type="hidden" name="back" value="/" />
-          <button className="btn-primary w-full" disabled={out}>
+          <SubmitButton className="btn-primary w-full" disabled={out} pendingText="Adding…">
             {out ? "Unavailable" : "Add to cart"}
-          </button>
+          </SubmitButton>
         </form>
       </div>
     </article>

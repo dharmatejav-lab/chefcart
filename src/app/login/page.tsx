@@ -1,8 +1,9 @@
+import { SubmitButton } from "@/components/SubmitButton";
 import Link from "next/link";
 import { login } from "@/app/actions";
 
-export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string; next?: string }> }) {
-  const { error, next } = await searchParams;
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string; next?: string; msg?: string }> }) {
+  const { error, next, msg } = await searchParams;
   return (
     <div className="container-x py-10">
       <div className="card mx-auto grid max-w-4xl overflow-hidden md:grid-cols-2">
@@ -12,6 +13,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         </div>
         <form action={login} className="space-y-4 p-8">
           <h2 className="font-display text-2xl font-extrabold">Log in</h2>
+          {msg && <p className="notice-ok">{msg}</p>}
           {error && <p className="notice-error">{error}</p>}
           <input type="hidden" name="next" value={next ?? "/"} />
           <div>
@@ -26,10 +28,10 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             </label>
             <input id="password" name="password" type="password" className="input" required autoComplete="current-password" />
           </div>
-          <button className="btn-primary w-full">Log in</button>
+          <SubmitButton className="btn-primary w-full" pendingText="Logging in…">Log in</SubmitButton>
           <p className="text-sm text-muted">
             New here?{" "}
-            <Link href="/signup" className="font-semibold text-action-deep hover:underline">
+            <Link href={`/signup?next=${encodeURIComponent(next ?? "/")}`} className="font-semibold text-action-deep hover:underline">
               Create an account
             </Link>
           </p>
