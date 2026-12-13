@@ -8,7 +8,7 @@ function connect(): Promise<MongoClient> {
   const uri = process.env.MONGODB_URI;
   if (!uri) throw new Error("MONGODB_URI is not set");
   if (!globalThis._chefcartMongo) {
-    globalThis._chefcartMongo = new MongoClient(uri).connect();
+    globalThis._chefcartMongo = new MongoClient(uri, { maxPoolSize: 10, serverSelectionTimeoutMS: 8000, retryWrites: true }).connect();
   }
   return globalThis._chefcartMongo;
 }

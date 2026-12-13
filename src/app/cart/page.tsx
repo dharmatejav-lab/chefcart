@@ -6,7 +6,8 @@ import { inr, warrantyLabel } from "@/lib/format";
 import { EXTENDED_WARRANTY_PRICE } from "@/lib/db";
 import { updateCartItem } from "@/app/actions";
 
-export default async function CartPage() {
+export default async function CartPage({ searchParams }: { searchParams: Promise<{ notice?: string; error?: string }> }) {
+  const { notice, error } = await searchParams;
   const user = await requireUser("/cart");
   const cart = await getCart(user.id);
 
@@ -25,6 +26,8 @@ export default async function CartPage() {
   return (
     <div className="container-x py-8">
       <h1 className="font-display text-3xl font-extrabold">Your cart</h1>
+      {notice && <p className="notice-ok mt-4">{notice}</p>}
+      {error && <p className="notice-error mt-4">{error}</p>}
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_340px]">
         <div className="space-y-4">
           {cart.lines.map((l) => (

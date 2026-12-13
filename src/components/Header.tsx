@@ -19,7 +19,7 @@ export async function Header() {
             Search
           </button>
         </form>
-        <nav className="ml-auto flex items-center gap-2 text-sm font-medium">
+        <nav className="ml-auto flex flex-wrap items-center gap-2 text-sm font-medium">
           <CompareLink />
           <Link href="/cart" className="btn-ghost">
             Cart{count > 0 && <span className="rounded-full bg-action px-2 text-xs text-white">{count}</span>}
@@ -35,7 +35,7 @@ export async function Header() {
                 </Link>
               )}
               <form action={logout}>
-                <button className="btn-ghost" title={user.email}>
+                <button className="btn-ghost whitespace-nowrap" title={user.email}>
                   Log out
                 </button>
               </form>

@@ -91,25 +91,40 @@ export async function updateCartItem(fd: FormData) {
   const user = await requireUser("/cart");
   const itemId = toId(str(fd, "itemId"));
   if (!itemId) redirect("/cart");
-  const db = await getDb();
-  const cart = db.collection<CartItemDoc>("cart_items");
-  const uid = new ObjectId(user.id);
-  const item = await cart.findOne({ _id: itemId, user_id: uid });
-  if (!item) redirect("/cart");
-  const action = str(fd, "action");
-  if (action === "remove") {
-    await cart.deleteOne({ _id: itemId, user_id: uid });
-  } else if (action === "warranty") {
-    await cart.updateOne({ _id: itemId, user_id: uid }, { $set: { extended_warranty: !item.extended_warranty } });
-  } else {
-    const product = await db.collection<ProductDoc>("products").findOne({ _id: item.product_id });
-    const delta = action === "inc" ? 1 : -1;
-    const q = item.quantity + delta;
-    if (q < 1) await cart.deleteOne({ _id: itemId, user_id: uid });
-    else await cart.updateOne({ _id: itemId, user_id: uid }, { $set: { quantity: Math.min(q, product?.stock ?? q, 10) } });
+  let notice = "";
+  let failed = false;
+  try {
+    const db = await getDb();
+    const cart = db.collection<CartItemDoc>("cart_items");
+    const uid = new ObjectId(user.id);
+    const item = await cart.findOne({ _id: itemId, user_id: uid });
+    if (item) {
+      const action = str(fd, "action");
+      if (action === "remove") {
+        await cart.deleteOne({ _id: itemId, user_id: uid });
+      } else if (action === "warranty") {
+        await cart.updateOne({ _id: itemId, user_id: uid }, { $set: { extended_warranty: !item.extended_warranty } });
+      } else {
+        const product = await db.collection<ProductDoc>("products").findOne({ _id: item.product_id });
+        const limit = Math.max(0, Math.min(product?.stock ?? 10, 10));
+        const wanted = item.quantity + (action === "inc" ? 1 : -1);
+        if (wanted < 1) {
+          await cart.deleteOne({ _id: itemId, user_id: uid });
+        } else {
+          const q = Math.min(wanted, limit);
+          if (q < wanted) notice = `Only ${limit} available, so the quantity was set to ${limit}.`;
+          if (q < 1) await cart.deleteOne({ _id: itemId, user_id: uid });
+          else await cart.updateOne({ _id: itemId, user_id: uid }, { $set: { quantity: q } });
+        }
+      }
+    }
+  } catch (e) {
+    console.error("updateCartItem failed", e);
+    failed = true;
   }
   revalidatePath("/", "layout");
-  redirect("/cart");
+  if (failed) redirect(err("/cart", "That didn't go through. Please try again."));
+  redirect(notice ? `/cart?notice=${encodeURIComponent(notice)}` : "/cart");
 }
 
 /* -------------------------------- checkout --------------------------------- */

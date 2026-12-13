@@ -82,7 +82,7 @@ export default async function ProductPage({
               <label className="label" htmlFor="quantity">
                 Quantity
               </label>
-              <input id="quantity" name="quantity" type="number" min={1} max={Math.max(1, Math.min(10, p.stock))} defaultValue={1} className="input w-24" disabled={out} />
+              <input id="quantity" name="quantity" type="number" min={1} defaultValue={1} className="input w-24" disabled={out} />
             </div>
             <SubmitButton className="btn-primary" disabled={out} pendingText="Adding…">
               {out ? "Out of stock" : "Add to cart"}
