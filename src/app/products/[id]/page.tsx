@@ -24,6 +24,13 @@ export default async function ProductPage({
   const db = await getDb();
   const pid = toId(id)!;
   const reviews = await db.collection<ReviewDoc>("reviews").find({ product_id: pid }).sort({ created_at: -1 }).toArray();
+  const buyerRows = reviews.length
+    ? await db
+        .collection<OrderDoc>("orders")
+        .find({ user_id: { $in: reviews.map((r) => r.user_id) }, "items.product_id": pid }, { projection: { user_id: 1 } })
+        .toArray()
+    : [];
+  const verified = new Set(buyerRows.map((o) => o.user_id.toString()));
   const user = await getUser();
   const canReview = user
     ? !!(await db.collection<OrderDoc>("orders").findOne({ user_id: new ObjectId(user.id), "items.product_id": pid }))
@@ -114,7 +121,14 @@ export default async function ProductPage({
             {reviews.map((r) => (
               <div key={r._id.toString()} className="card p-5">
                 <div className="flex items-center justify-between">
-                  <p className="font-semibold">{r.user_name}</p>
+                  <p className="flex flex-wrap items-center gap-2 font-semibold">
+                    {r.user_name}
+                    {verified.has(r.user_id.toString()) && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2.5 py-0.5 text-[11px] font-semibold text-success">
+                        ✓ Verified buyer
+                      </span>
+                    )}
+                  </p>
                   <p className="text-xs text-muted">{dateLabel(r.created_at)}</p>
                 </div>
                 <p className="text-action">{"★".repeat(r.rating)}<span className="text-line">{"★".repeat(5 - r.rating)}</span></p>
