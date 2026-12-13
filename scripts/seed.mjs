@@ -10,14 +10,7 @@ const adminPw = process.env.SEED_ADMIN_PASSWORD;
 const shopperPw = process.env.SEED_SHOPPER_PASSWORD;
 if (!adminPw || !shopperPw) throw new Error("SEED_ADMIN_PASSWORD and SEED_SHOPPER_PASSWORD must be set");
 
-const img = {
-  "Air Fryers": "/img/air-fryers.svg",
-  "Mixers & Grinders": "/img/mixers-grinders.svg",
-  Kettles: "/img/kettles.svg",
-  Toasters: "/img/toasters.svg",
-  Microwaves: "/img/microwaves.svg",
-  "Coffee Makers": "/img/coffee-makers.svg",
-};
+const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 // [name, type, brand, wattage, capacity, warrantyMonths, price, stock, description]
 const rows = [
@@ -73,7 +66,7 @@ if ((await db.collection("products").countDocuments()) === 0) {
       capacity,
       warranty_months,
       price,
-      image_url: img[type],
+      image_url: `/products/${slug(name)}.jpg`,
       stock,
       description,
       created_at: new Date(now.getTime() - i * 1000),
