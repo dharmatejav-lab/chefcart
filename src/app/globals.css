@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #fff8f5;
+  --color-surface: #fcf2eb;
+  --color-action: #ff5a1f;
+  --color-action-deep: #ae3200;
+  --color-action-tint: #ffede8;
+  --color-accent: #8a4cfc;
+  --color-accent-deep: #712ae2;
+  --color-accent-tint: #f7edff;
+  --color-success: #006c51;
+  --color-error: #ba1a1a;
+  --color-ink: #2b201b;
+  --color-muted: #7a6a62;
+  --color-line: #efe0d6;
+  --font-display: var(--font-jakarta);
+  --font-sans: var(--font-rubik);
+  --font-mono: var(--font-scp);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-rubik), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1280px] px-4 md:px-6;
+  }
+  .card {
+    @apply rounded-[24px] border border-line bg-white;
+  }
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 bg-action text-white hover:bg-action-deep;
+  }
+  .btn-ghost {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 border border-line bg-white text-ink hover:bg-surface;
+  }
+  .btn-violet {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 bg-accent-tint text-accent-deep hover:bg-accent hover:text-white;
+  }
+  .input {
+    @apply w-full rounded-[16px] border border-line bg-white px-4 py-2.5 text-sm outline-none transition focus:border-action focus:ring-2 focus:ring-action-tint;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted;
+  }
+  .badge-spec {
+    @apply inline-flex items-center rounded-full bg-action-tint px-2.5 py-1 font-mono text-[11px] font-semibold text-action-deep;
+  }
+  .badge-warranty {
+    @apply inline-flex items-center rounded-full bg-accent-tint px-2.5 py-1 font-mono text-[11px] font-semibold text-accent-deep;
+  }
+  .notice-error {
+    @apply rounded-[16px] border border-error/30 bg-error/5 px-4 py-3 text-sm font-medium text-error;
+  }
+  .notice-ok {
+    @apply rounded-[16px] border border-success/30 bg-success/5 px-4 py-3 text-sm font-medium text-success;
+  }
+}
