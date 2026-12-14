@@ -72,7 +72,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<SP>
         {error && <p className="notice-error mb-4">{error}</p>}
 
         <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
-          <form action="/" className="card h-fit space-y-4 bg-surface p-5">
+          <form key={`${q}|${type}|${brand}|${min}|${max}|${sort}`} action="/" className="card h-fit space-y-4 bg-surface p-5">
             <h2 className="font-display text-lg font-bold">Filters</h2>
             <div>
               <label className="label" htmlFor="q">

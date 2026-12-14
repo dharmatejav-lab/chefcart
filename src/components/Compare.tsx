@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
 
 const KEY = "chefcart-compare";
@@ -77,7 +78,8 @@ export function CompareLink() {
 
 export function CompareBar() {
   const c = useCompare();
-  if (c.ids.length === 0) return null;
+  const pathname = usePathname();
+  if (c.ids.length === 0 || pathname === "/compare") return null;
   return (
     <div className="fixed inset-x-0 bottom-4 z-50 flex justify-center px-4">
       <div className="flex items-center gap-3 rounded-full bg-ink px-5 py-3 text-sm text-white shadow-xl">
