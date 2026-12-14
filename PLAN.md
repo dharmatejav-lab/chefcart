@@ -18,7 +18,7 @@ Deadline Fri 18 Dec 2026 8:00pm IST. Demo Sat 19 Dec, 2:00–4:00pm window.
 - [x] 8. Checkout: address form with Use my location, fake payment labelled demo, empty-cart blocked, stock checked, order + items in one transaction, stock decremented, cart cleared, warranty end dates computed.
 - [x] 9. Order history with warranty end date per item.
 - [x] 10. Admin: add/edit products with stock and image, orders list. Test: admin adds appliance, it appears in store.
-- [ ] 11. Stretch in order: exchange discount table + checkout declaration; reviews by buyers only with average/count; AI Customers say summary at 3+ reviews; AI recipe helper on product page.
+- [x] 11. Stretch done: roles/private pages, extended warranty, use-my-location, reviews by buyers only with average/count. Not built: exchange discount table, AI Customers say summary, AI recipe helper.
 - [ ] 12. Design pass: theme, home hero, categories, empty states, mobile check, loading and error states.
 - [x] 13. Deploy; environment variables set in dashboards; live URL tested in private window end to end.
 - [x] 14. README: live URL, stack, database, beyond-minimum list, 8–10 tests Pass/Fail including empty-cart checkout blocked and shopper opening admin URL refused.
