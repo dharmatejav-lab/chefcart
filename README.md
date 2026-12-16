@@ -9,13 +9,40 @@ Built for Masai AI Residency, Evaluation 1, from an empty folder with Claude Cod
 ## Stack
 | Layer | Choice |
 | --- | --- |
-| App | Next.js 16 (App Router, TypeScript), Tailwind CSS v4 |
+| App | Next.js 16 (App Router, TypeScript) |
+| Styling | Tailwind CSS v4 only. shadcn/ui was not used; every component is hand-built from the DESIGN.md tokens |
 | Backend | Next.js server actions and server components (no separate API server) |
 | Database | MongoDB (Atlas in production) via the official `mongodb` driver |
 | Auth | Email + password (bcrypt hashed), signed JWT in an httpOnly cookie, role stored in the database |
 | Hosting | Vercel (app), MongoDB Atlas (database) |
 
 > Deviation from CLAUDE.md: the original plan had a separate FastAPI backend on Render. It was merged into Next.js so the whole app deploys on Vercel. The data model and rules are unchanged.
+
+## Folder map
+There is one app at the repo root. There are no `frontend/` or `backend/` folders.
+```
+chefcart/
+├── README.md, PRD.md, PLAN.md, CLAUDE.md, DESIGN.md   project docs
+├── PHOTO-PROMPTS.md                                    prompts used to generate the product photos
+├── package.json, next.config.ts, vercel.json, ...      Next.js and Vercel config
+├── .env.example                                        names of the environment variables (no values)
+├── public/
+│   ├── products/                                       31 product photos, one per appliance
+│   └── img/                                            placeholder drawings (fallback for admin-added products)
+├── scripts/
+│   ├── seed.mjs                                        seeds 31 appliances and the demo accounts
+│   ├── build-images.mjs                                resizes and maps the generated photos
+│   └── make-images.mjs                                 builds the placeholder drawings
+└── src/
+    ├── app/
+    │   ├── actions.ts                                  server actions: auth, cart, checkout, reviews, admin
+    │   ├── page.tsx                                    home, listing, search and filters
+    │   ├── products/[id]/  compare/  cart/  checkout/  orders/
+    │   ├── login/  signup/  add/[id]/  forbidden/
+    │   └── admin/  (products, products/new, products/[id], orders)
+    ├── components/                                     Header, ProductCard, Compare, SubmitButton, ...
+    └── lib/                                            db, auth, cart, products, format
+```
 
 ## Features
 Mandatory: signup/login, product list from the database, search + type/brand/price filters + sort, product page, per-user cart in the database, fake-payment checkout, order history with a **warranty end date per item**, admin add/edit products and orders list, compare up to 3, 31 appliances across 6 types.
@@ -68,6 +95,9 @@ Demo accounts: `admin@chefcart.demo` and `shopper@chefcart.demo`. Their password
 
 ## Design
 Pop Kitchen with a calm checkout. Tokens and rules are in [DESIGN.md](DESIGN.md). Fonts: Plus Jakarta Sans, Rubik, Source Code Pro.
+
+## Session logs
+I built ChefCart with Claude Code from PLAN.md and CLAUDE.md in this repo. On 16 Dec 2026 I tried to export the build session with /export, including /resume with Ctrl+A to list sessions from all folders, and the ChefCart build session was not available to export on this machine. I have not recreated or fabricated a session log. The evidence of the build process in this repo is PLAN.md (written before prompting), CLAUDE.md (the rules given to Claude Code), PRD.md, DESIGN.md, and the commit history. The stack-change notes dated 16 Dec 2026 in PLAN.md and CLAUDE.md record where the built app differs from the original plan: one Next.js app with MongoDB Atlas on Vercel, no FastAPI, no Render, no frontend/ and backend/ folders, and shadcn/ui not used.
 
 ## Project docs
 [PRD.md](PRD.md) · [PLAN.md](PLAN.md) · [CLAUDE.md](CLAUDE.md)

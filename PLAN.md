@@ -1,4 +1,6 @@
 # ChefCart — Build Plan
+
+> **Stack change (16 Dec 2026):** built as one Next.js app with MongoDB Atlas, deployed on Vercel. No FastAPI backend, no Render, no `frontend/` and `backend/` folders. The plan below is the original, left unchanged.
 Deadline Fri 18 Dec 2026 8:00pm IST. Demo Sat 19 Dec, 2:00–4:00pm window.
 
 ## Decisions before prompting

@@ -1,4 +1,6 @@
 # CLAUDE.md — ChefCart
+
+> **Stack change (16 Dec 2026):** built as one Next.js app with MongoDB Atlas, deployed on Vercel. No FastAPI backend, no Render, no `frontend/` and `backend/` folders. shadcn/ui was not used; components are hand-built with Tailwind from DESIGN.md tokens. The rules below are the original, left unchanged.
 Rules and context for Claude Code. Read this, PRD.md and PLAN.md before writing code.
 
 ## Project
